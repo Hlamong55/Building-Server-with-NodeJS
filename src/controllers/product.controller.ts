@@ -1,8 +1,39 @@
 import type { IncomingMessage, ServerResponse } from "http";
+import { productService } from "../service/product.service";
 
 const productController = (req: IncomingMessage, res: ServerResponse) => {
-     res.writeHead(200, {"Content-Type" : "application/json"});
-     res.end(JSON.stringify({ message: "This is Product section" }));
-}
+
+  const url = req.url;
+  const method = req.method;
+
+  if (url === "/products" && method === "GET") {
+
+    const products = [
+        {
+            id: 1,
+            name: "Persian Cat",
+            price: 5000
+        },
+        {
+            id: 2,
+            name: "Blazer",
+            price: 2000
+        },
+        {
+            id: 3,
+            name: "Gifts",
+            price: 1500
+        },
+    ];
+
+    productService();
+
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ 
+        message: "Products retrived succesfully!!",
+        data: products,
+     }));
+  }
+};
 
 export default productController;
