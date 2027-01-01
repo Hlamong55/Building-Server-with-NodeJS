@@ -69,14 +69,36 @@ const productController = async (req: IncomingMessage, res: ServerResponse) => {
 
     const products = productService(); 
     products.push(newProduct);
-
     createProduct(products);
-    
 
+    res.writeHead(201, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ 
+        message: "Product created succesfully!!",
+        data: newProduct,
+     }));
+  }
+
+
+//   Update Product
+  else if (method === "PUT" && id!== null) {
+    // const body = await bodyParser(req);
+    const products = productService();
+
+    const index = products.findIndex((p: IProduct) => p.id === id);
+    // console.log(index);
+    // id error handling
+    if (index < 0) {
+        res.writeHead(404, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ 
+        message: "Product not found!!",
+     }));
+    }
+
+    
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ 
-        message: "Product retrived succesfully!!",
-        data: newProduct,
+        message: "Product updated succesfully!!",
+        // data: newProduct,
      }));
   }
 };

@@ -13,5 +13,7 @@ export const bodyParser = (req: IncomingMessage): Promise<any> => {
                 reject(error);
             }
         });
+
+        req.on("error", reject);
     });
 };
